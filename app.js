@@ -1,11 +1,11 @@
 const API = "https://biquote.io/api/XAUUSD";
 
 const TIMEFRAMES = {
-    m1: "1m",
-    m5: "5m",
-    m15: "15m",
-    h1: "1h",
-    h4: "4h"
+    M1: "1m",
+    M5: "5m",
+    M15: "15m",
+    H1: "1h",
+    H4: "4h"
 };
 
 const $ = id => document.getElementById(id);
