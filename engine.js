@@ -107,7 +107,8 @@ const AfiqAI = {
         const h1 = this.analyzeTimeframe(data.H1 || []);
         const h4 = this.analyzeTimeframe(data.H4 || []);
 
-        if (!h1.score || !h4.score) return "WAIT";
+        if (typeof h1.score !== "number" ||
+    typeof h4.score !== "number") return "WAIT";
 
         if (h1.direction === "BULLISH" &&
             h4.direction === "BULLISH") return "BULLISH";
@@ -131,7 +132,7 @@ const AfiqAI = {
             this.analyzeTimeframe(data[tf] || [])
         );
 
-        if (results.some(r => !r.score)) {
+        if (results.some(r => typeof r.score !== "number")) {
             return { signal: "WAIT", reason: "INSUFFICIENT DATA" };
         }
 
