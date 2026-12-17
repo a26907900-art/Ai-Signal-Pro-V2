@@ -123,10 +123,7 @@ async function runAfiqAI() {
         const direction =
             window.AfiqEngine.marketDirection(frames);
 
-        const directionValue =
-            direction?.signal ||
-            direction?.direction ||
-            "WAIT";
+        const directionValue = direction || "WAIT";
 
         setText("direction", directionValue);
 
